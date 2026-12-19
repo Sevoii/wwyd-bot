@@ -22,6 +22,9 @@ const {
   formatAnalysisCompact: formatAnalysisCompactPystyle,
 } = require("./pystyle");
 const { formatAnalysisCompact: formatAnalysisCompactNaga } = require("./naga");
+const {
+  formatAnalysisCompact: formatAnalysisCompactEpsilon,
+} = require("./epsilon_prism");
 
 const formatTile = (tile) => {
   return EMOJI_MAPPINGS[tile];
@@ -149,7 +152,13 @@ const STYLE_MAPPING = {
   s: ButtonStyle.Success,
 };
 
-const generateQuestionMessage = async (wwyd, uuid, label, ephemeral = false, ping = null) => {
+const generateQuestionMessage = async (
+  wwyd,
+  uuid,
+  label,
+  ephemeral = false,
+  ping = null,
+) => {
   const image = await generateImage(wwyd);
   const options = getOptions(wwyd);
 
@@ -195,7 +204,7 @@ const generateQuestionMessage = async (wwyd, uuid, label, ephemeral = false, pin
   }
 
   if (ping) {
-    message.content = `<@&${ping}>`
+    message.content = `<@&${ping}>`;
   }
 
   return message;
@@ -231,15 +240,9 @@ const generateAnswerMessage = async (internalId, answer, hide = false) => {
   let embeds = [embed];
 
   try {
-    // const pystyleResp = await analyzeWWYDSituation(i, wwyd);
     const pystyleResp = wwyd.pystyle;
     if (pystyleResp != null) {
       embeds.push(
-        // new EmbedBuilder().addFields({
-        //   name: "Pystyle Analysis",
-        //   value: formatAnalysisCompactPystyle(pystyleResp, 10, hide),
-        // }),
-
         new EmbedBuilder()
           .setTitle("Pystyle Analysis")
           .setDescription(formatAnalysisCompactPystyle(pystyleResp, 10, hide)),
@@ -256,11 +259,20 @@ const generateAnswerMessage = async (internalId, answer, hide = false) => {
         new EmbedBuilder()
           .setURL(nagaResp.url)
           .setTitle("NAGA Analysis")
-          // .addFields({
-          //   name: "Naga Analysis",
-          //   value: formatAnalysisCompactNaga(nagaResp, hide),
-          // }),
           .setDescription(formatAnalysisCompactNaga(nagaResp, hide)),
+      );
+    }
+  } catch (err) {
+    console.error(err);
+  }
+
+  try {
+    const epsilonResp = wwyd.epsilon_prism;
+    if (epsilonResp != null) {
+      embeds.push(
+        new EmbedBuilder()
+          .setTitle("Epsilon Prism v760 Analysis")
+          .setDescription(formatAnalysisCompactEpsilon(epsilonResp, hide)),
       );
     }
   } catch (err) {
