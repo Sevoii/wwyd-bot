@@ -212,18 +212,22 @@ module.exports = {
         }
 
         try {
-          if (!(await sendDailyWwyd(
-            client,
-            channel,
-            entry,
-            isAprilFirst,
-            shouldAutoseason,
-          ))) {
+          if (
+            channel == null
+          ) {
             to_delete.push(entry.channel_id);
             console.log(`Channel Error for ${entry.guild_id}`);
+          } else {
+            await sendDailyWwyd(
+              client,
+              channel,
+              entry,
+              isAprilFirst,
+              shouldAutoseason,
+            )
           }
         } catch (err) {
-          console.error(`Could not send wwyd for channel ${channel}`, err)
+          console.error(`Could not send wwyd for channel ${channel}`, err);
         }
       }
 
