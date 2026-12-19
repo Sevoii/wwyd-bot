@@ -259,7 +259,8 @@ const generateAnswerMessage = async (internalId, answer, hide = false) => {
         new EmbedBuilder()
           .setURL(nagaResp.url)
           .setTitle("NAGA Analysis")
-          .setDescription(formatAnalysisCompactNaga(nagaResp, hide)),
+          .setDescription(formatAnalysisCompactNaga(nagaResp, hide))
+          .setFooter({ text: "All Naga Simulations start at East 1 Round 1" }),
       );
     }
   } catch (err) {
@@ -272,7 +273,10 @@ const generateAnswerMessage = async (internalId, answer, hide = false) => {
       embeds.push(
         new EmbedBuilder()
           .setTitle("Epsilon Prism v760 Analysis")
-          .setDescription(formatAnalysisCompactEpsilon(epsilonResp, hide)),
+          .setDescription(formatAnalysisCompactEpsilon(epsilonResp, hide))
+          .setFooter({
+            text: "All Epsilon Prism Simulations start at Round 1",
+          }),
       );
     }
   } catch (err) {
