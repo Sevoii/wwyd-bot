@@ -61,3 +61,5 @@ Special acknowledgment is given to:
 - Hue for editing and proofreading the Nanikiru WWYDs
 - Navitas, Hue, Fumsa for advising on the WWYDs
 - Zihao Huang for adding sources to the Uzaku WWYDs
+- Atlas, Kodomius, Navitas, zarile, and everyone else for providing Naga Simulations
+- Alec for providing Epsilon Prism Simulations
