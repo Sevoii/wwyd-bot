@@ -14,19 +14,24 @@ const handleReportModal = async (interaction) => {
 
   // TEMP REPORTING CODE
 
-  const msg = `\`\`\`ansi\nReporter: \u001b[1;34m${reporter.username} (${reporter.id})\u001b[0m\nSource: \u001b[1;32m${source}\u001b[0m\nReport Type: \u001b[1;32m${reportType}\u001b[0m\nInfo: \u001b[1;32m${info}\u001b[0m\`\`\``;
-  console.log(msg);
+  try {
+    const msg = `\`\`\`ansi\nReporter: \u001b[1;34m${reporter.username} (${reporter.id})\u001b[0m\nSource: \u001b[1;32m${source}\u001b[0m\nReport Type: \u001b[1;32m${reportType}\u001b[0m\nInfo: \u001b[1;32m${info}\u001b[0m\`\`\``;
+    console.log(msg);
 
-  const guild = await interaction.client.guilds.fetch(
-    process.env.DISCORD_REPORT_GUILD_ID,
-  );
-  const channel = await guild?.channels.fetch(
-    process.env.DISCORD_REPORT_CHANNEL_ID,
-  );
+    const guild = await interaction.client.guilds.fetch(
+      process.env.DISCORD_REPORT_GUILD_ID,
+    );
+    const channel = await guild?.channels.fetch(
+      process.env.DISCORD_REPORT_CHANNEL_ID,
+    );
 
-  if (channel) {
-    await channel.send(msg);
+    if (channel) {
+      await channel.send(msg);
+    }
+  } catch (e) {
+    console.error(e);
   }
+
 };
 
 const handleConfigModal = async (interaction) => {
@@ -68,7 +73,7 @@ const handleConfigModal = async (interaction) => {
   if (dailyping != null) {
     msg += "\n**Make sure to either make the role mentionable to everyone or give the bot `Mention @everyone, @here, and All Roles` permission.**";
   }
-  
+
   await interaction.reply({
     content: msg,
     ephemeral: true,
